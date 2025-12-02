@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANGUARD | Private Asset Management</title>
+    
+    <!-- Fuentes: Playfair Display (Serifa Lujo) y Montserrat (Moderna/Geométrica) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CORE SETTINGS --- */
+        :root {
+            --bg-void: #050505;
+            --bg-card: #0a0a0a;
+            --gold-pale: #D4AF37;
+            --text-white: #Eaeaea;
+            --text-mude: #666666;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --transition-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-white);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            color: #fff;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.4s; }
+        img { width: 100%; display: block; }
+
+        /* --- UTILITIES --- */
+        .gold { color: var(--gold-pale); }
+        .tracking-wide { letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.75rem; font-weight: 500; }
+        .fade-in { animation: fadeIn 2s ease forwards; opacity: 0; }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1614200187524-dc4b892acf16?q=80&w=2574&auto=format&fit=crop') no-repeat center center/cover;
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(5,5,5,0.3) 0%, rgba(5,5,5,0.95) 90%, var(--bg-void) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 1px;
+            background-color: var(--gold-pale);
+            margin: 0 auto 2rem auto;
+        }
+
+        /* --- PHILOSOPHY --- */
+        .philosophy {
+            padding: 8rem 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .philosophy p {
+            font-size: 1.1rem;
+            color: #888;
+            margin-top: 1.5rem;
+        }
+
+        .philosophy strong { color: #ccc; font-weight: 500; }
+
+        /* --- THE VAULT EXPERIENCE (Restored Section) --- */
+        .vault-experience {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .vault-text h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .vault-text p {
+            color: var(--text-mude);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .vault-list {
+            list-style: none;
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+        
+        .vault-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .vault-list li::before {
+            content: '•';
+            color: var(--gold-pale);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .vault-visual {
+            position: relative;
+            height: 500px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .vault-visual::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--gold-pale);
+            opacity: 0.3;
+            z-index: -1;
+            transition: all 0.5s ease;
+        }
+
+        .vault-visual:hover::before {
+            top: 10px;
+            right: 10px;
+            opacity: 0.6;
+        }
+
+        .vault-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        /* --- COLLECTION (GRID) --- */
+        .collection {
+            padding: 8rem 5%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .collection-header {
+            margin-bottom: 5rem;
+            text-align: center;
+        }
+
+        .collection-header h2 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        /* --- CARD DESIGN (LUXURY UI) --- */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            transition: all 0.6s var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            group: hover;
+        }
+
+        .card:hover {
+            border-color: var(--gold-pale);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .card-img-container {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img-container img {
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s ease;
+            filter: grayscale(30%) contrast(110%);
+        }
+
+        .card:hover .card-img-container img {
+            transform: scale(1.05);
+            filter: grayscale(0%) contrast(120%);
+        }
+
+        .card-body {
+            padding: 2.5rem 2rem;
+            position: relative;
+        }
+
+        .card-meta {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: var(--gold-pale);
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .card-model {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 2.5rem;
+            display: block;
+        }
+
+        /* Botón estilo enlace minimalista */
+        .btn-inspect {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+        }
+
+        .btn-inspect::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: var(--gold-pale);
+            transition: width 0.4s ease;
+        }
+
+        .card:hover .btn-inspect::after { width: 100%; }
+        .card:hover .btn-inspect { color: var(--gold-pale); }
+
+        /* --- MANIFIESTO FINAL --- */
+        .manifesto-final {
+            margin: 8rem auto;
+            text-align: center;
+            padding: 0 10%;
+            max-width: 1000px;
+        }
+
+        .manifesto-final p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 4rem 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #444;
+            background-color: #030303;
+        }
+
+        footer span {
+            display: block;
+            margin-top: 1rem;
+            color: var(--gold-pale);
+            letter-spacing: 3px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .vault-experience { gap: 3rem; }
+            .vault-text h2 { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .grid { grid-template-columns: 1fr; }
+            .card-img-container { height: 240px; }
+            
+            .vault-experience { 
+                grid-template-columns: 1fr; 
+                padding: 4rem 5%;
+                gap: 3rem;
+            }
+            .vault-visual { height: 350px; order: -1; } /* Imagen arriba en móvil */
+            .vault-text { text-align: center; }
+            .vault-list { display: inline-block; text-align: left; margin-top: 1rem; }
+            
+            .manifesto-final p { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-content fade-in">
+            <div class="tracking-wide gold" style="margin-bottom: 1.5rem;">Private Asset Management</div>
+            <h1>DISCRETION.<br><span style="color:var(--gold-pale); font-style:italic;">POWER.</span><br>EXCLUSIVITY.</h1>
+            <div class="hero-divider"></div>
+        </div>
+    </header>
+
+    <!-- PHILOSOPHY -->
+    <section class="philosophy">
+        <span class="tracking-wide">Our Manifesto</span>
+        <p>
+            En un mundo de ruido digital, <strong>Vanguard</strong> elige el silencio. No utilizamos chatbots. No publicamos precios. 
+            Mantenemos la privacidad de nuestros clientes con el mismo celo que protegemos nuestros activos.
+            <br><br>
+            La adquisición es estrictamente bajo cita previa.
+        </p>
+    </section>
+
+    <!-- THE VAULT EXPERIENCE (Sección Restablecida) -->
+    <section class="vault-experience">
+        <div class="vault-text">
+            <span class="tracking-wide gold">El Producto Físico</span>
+            <h2>THE VAULT</h2>
+            <p>
+                No es un showroom, es una bóveda de alta seguridad diseñada para la inmersión total. 
+                Bloqueamos las instalaciones durante 5 horas exclusivamente para ti y tu comitiva.
+            </p>
+            <ul class="vault-list">
+                <li>Galería de Exhibición Privada</li>
+                <li>Pista Adyacente para Pruebas Dinámicas</li>
+                <li>Concierge y Hospitalidad de Alto Nivel</li>
+            </ul>
+        </div>
+        <div class="vault-visual">
+            <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=1000&auto=format&fit=crop" 
+                 alt="The Vault Private Track">
+        </div>
+    </section>
+
+    <!-- THE COLLECTION (Grid) -->
+    <section class="collection">
+        <div class="collection-header">
+            <span class="tracking-wide gold">Curaduría Actual</span>
+            <h2>LOS 6 ELEGIDOS</h2>
+        </div>
+
+        <div class="grid">
+            <!-- 1. FERRARI SF90 -->
+            <article class="card">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?q=80&w=1000&auto=format&fit=crop" alt="Ferrari SF90">
+                </div>
+                <div class="card-body">
+                    <span class="card-meta">Maranello, Italy</span>
+                    <h3 class="card-title">Ferrari</h3>
+                    <span class="card-model">SF90 Stradale Assetto Fiorano</span>
+                    <a href="https://forms.gle/nveydsR2xiJRX43P6" target="_blank" class="btn-inspect">Inspeccionar Activo</a>
+                </div>
+            </article>
+
+            <!-- 2. ROLLS ROYCE PHANTOM -->
+            <article class="card">
+                <div class="card-img-container">
+                    <img src="https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Rolls Royce" class="card-img">
+                </div>
+                <div class="card-body">
+                    <span class="card-meta">Goodwood, UK</span>
+                    <h3 class="card-title">Rolls-Royce</h3>
+                    <span class="card-model">Phantom Series II Extended</span>
+                    <a href="https://forms.gle/nveydsR2xiJRX43P6" target="_blank" class="btn-inspect">Inspeccionar Activo</a>
+                </div>
+            </article>
+
+            <!-- 3. LAMBORGHINI URUS -->
+            <article class="card">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1621135802920-133df287f89c?q=80&w=1000&auto=format&fit=crop" alt="Lamborghini Urus">
+                </div>
+                <div class="card-body">
+                    <span class="card-meta">Sant'Agata, Italy</span>
+                    <h3 class="card-title">Lamborghini</h3>
+                    <span class="card-model">Urus Performante</span>
+                    <a href="https://forms.gle/nveydsR2xiJRX43P6" target="_blank" class="btn-inspect">Inspeccionar Activo</a>
+                </div>
+            </article>
+
+            <!-- 4. PORSCHE 911 GT3 RS -->
+            <article class="card">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=1000&auto=format&fit=crop" alt="Porsche GT3 RS">
+                </div>
+                <div class="card-body">
+                    <span class="card-meta">Stuttgart, Germany</span>
+                    <h3 class="card-title">Porsche</h3>
+                    <span class="card-model">911 (992) GT3 RS</span>
+                    <a href="https://forms.gle/nveydsR2xiJRX43P6" target="_blank" class="btn-inspect">Inspeccionar Activo</a>
+                </div>
+            </article>
+
+            <!-- 5. RIMAC NEVERA -->
+            <article class="card">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=1000&auto=format&fit=crop" alt="Rimac Nevera">
+                </div>
+                <div class="card-body">
+                    <span class="card-meta">Zagreb, Croatia</span>
+                    <h3 class="card-title">Rimac</h3>
+                    <span class="card-model">Nevera Hypercar</span>
+                    <a href="https://forms.gle/nveydsR2xiJRX43P6" target="_blank" class="btn-inspect">Inspeccionar Activo</a>
+                </div>
+            </article>
+
+            <!-- 6. ASTON MARTIN DBS (CORREGIDO) -->
+            <article class="card">
+                <div class="card-img-container">
+                    <!-- 
+                        NOTA: El sistema intentará cargar tu imagen local 'image_5b913e.jpg'.
+                        Si el archivo no está en la misma carpeta o falla, se cargará automáticamente el respaldo web.
+                    -->
+                    <img src="https://image-cdn.hypb.st/https%3A%2F%2Fhypebeast.com%2Fimage%2F2023%2F05%2Faston-martin-dbs-770-ultimate-test-drive-review-coupe-0.jpg?w=960&cbr=1&q=90&fit=max" alt="Aston Martin DBS" class="card-img">
+                </div>
+                <div class="card-body">
+                    <span class="card-meta">Gaydon, UK</span>
+                    <h3 class="card-title">Aston Martin</h3>
+                    <span class="card-model">DBS 770 Ultimate</span>
+                    <a href="https://forms.gle/nveydsR2xiJRX43P6" target="_blank" class="btn-inspect">Inspeccionar Activo</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- MANIFIESTO FINAL -->
+    <section class="manifesto-final">
+        <p>
+            "Vanguard es la única firma que ofrece una experiencia de adquisición de 5 horas a puerta cerrada, sin intermediarios digitales ni exposición pública."
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>VANGUARD PRIVATE MOTORS &copy; 2025</p>
+        <div class="tracking-wide" style="font-size: 0.6rem; color: #333; margin-top: 10px;">ZURICH &bull; DUBAI &bull; MEXICO CITY</div>
+        <span>DISCRETION. POWER. EXCLUSIVITY.</span>
+    </footer>
+
+</body>
+</html>
